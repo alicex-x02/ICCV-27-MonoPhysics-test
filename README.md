@@ -2,8 +2,8 @@
 
 ## MonoPhysics V0 · 공식 baseline 재현
 
-상태는 **초기 PLY 생성 전**이다. Vid2Sim bell 카메라 2 입력을 준비했고, MonoPhysics의 GPU 구성요소와 데이터 로딩을 검증했다.
-SAM 3D Objects 가중치는 Meta 승인 대기 중이다. 전체 smoke, 최적화, 예측과 평가는 아직 실행하지 않았다.
+**셋업과 초기 PLY 생성 완료.** SAM 3D Objects 공식 파일 19개의 무결성을 확인했고 Vid2Sim bell 카메라 2에서 초기 Gaussian을 생성했다.
+마스크 정렬 검토, 전체 smoke, 물성 최적화, 미래 예측과 평가는 아직 진행하지 않았다.
 
 연구 저장소 루트에서 기존 환경은 다음과 같이 확인한다.
 

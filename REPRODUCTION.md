@@ -78,7 +78,7 @@ gt_phys_params.yaml의 정답은 E = 17852.362534074826, ν = 0.4858770594139661
 - SAM 기본 환경의 torch 2.5.1+cu121에서 지원 목록이 sm_90까지였고 torch.rand CUDA 실행이 no kernel image로 실패했다. 이 서버에서는 별도 SAM 환경에서만 torch 2.7.1+cu128, torchvision 0.22.1, torchaudio 2.7.1, xformers 0.0.31, Kaolin 0.18.0을 선택했다. 빌드에는 mono의 CUDA 12.8 도구를 사용한다. SAM의 PyTorch3D 및 gsplat 커밋은 Meta가 지정한 버전을 사용한다.
 - 인증된 체크포인트 요청 대상은 facebook/sam-3d-objects의 2e73555018d2741ccd486e56c24fac41155a1dc6이다. 접근 승인은 로그인과 별도로 처리된다.
 - nvidia-pyindex가 설치 도중 /etc/pip.conf 및 /etc/xdg/pip/pip.conf를 포함한 새 설정 5개를 생성했다. 생성 시각과 내용을 확인해 이번에 생성된 파일만 /workspace/.mono-v0/disabled-config 아래로 백업 이동했다. 재설치용 sam-exclude.txt는 이 인덱스 등록 도구를 제외한다.
-- 공식 모델 접근 API는 403 및 작성자 검토 대기를 반환했다. 공개 SEA-RAFT 가중치는 정상적으로 불러왔다.
+- 최초 접근 시 403이 발생했으나 이후 Meta 승인을 받았다. 공개 SEA-RAFT 가중치는 정상적으로 불러왔다.
 
 ## 검증 상태
 
@@ -89,16 +89,22 @@ v0/verification.txt는 실제 v0/verify.sh 실행 기록의 발췌다. 주 환�
 | 환경 및 원본 | 확인, 원본 추적 파일 변경 없음 |
 | 주 환경 | 단위 검사 통과 |
 | 데이터 | bell만 추출하고 검증 |
-| 초기 Gaussian | SAM 승인 대기, PLY와 compare.png 없음 |
+| 초기 Gaussian | 카메라 2 PLY와 compare.png 생성 완료, 정렬 미검토 |
 | smoke 및 full | 미실행 |
 | 평가 | PSNR, SSIM, LPIPS, 추정 E·ν와 오차, loss, 소요 시간, GPU 피크 미측정 |
 | 미디어 | 입력 미리보기만 생성, 예측 및 GT 비교 미생성 |
 
-초기화 시도에서 공식 make_init_ply.py는 카메라 선택 후 SAM 3D pipeline config not found로 종료했다. 원본 로그는 .v0/logs/init-20261228T023057Z.log에 보존했다.
+승인 전 초기화 시도에서 공식 make_init_ply.py는 카메라 선택 후 SAM 3D pipeline config not found로 종료했다. 원본 로그는 .v0/logs/init-20261228T023057Z.log에 보존했다.
 
 ## 중단 시점
 
-SAM 전용 환경에서 Meta의 Inference 및 SceneVisualizer import, PyTorch3D KNN, spconv 희소 합성곱, gsplat 1.5.3 CUDA 렌더링을 확인했다. 주 환경의 gsplat은 공식 v1.4.0이다. SAM 가중치 추론은 아직 검증하지 못했다.
+SAM 전용 환경에서 Meta의 Inference 및 SceneVisualizer import, PyTorch3D KNN, spconv 희소 합성곱, gsplat 1.5.3 CUDA 렌더링을 확인했다. 주 환경의 gsplat은 공식 v1.4.0이다. 승인 후 공식 가중치로 첫 프레임 추론까지 성공했다.
 SAM 환경의 pip check에는 torchaudio와 xformers 버전 차이, ipykernel/jupyter-client 및 hf-gradio/gradio-client 충돌, decord·bitsandbytes·bpy 플랫폼 경고가 남아 있다. 주 환경은 pip check를 통과했다.
 
-사용자 요청으로 승인 확인과 실행을 중단했다. 재개 시 기존 환경을 다시 설치하지 않고 연구 저장소 루트에서 bash v0/checkpoints.sh와 bash v0/run.sh init을 순서대로 실행한다. 각 명령 성공을 확인하고 compare.png 정렬부터 검토한다.
+2026-12-28에 SAM 공식 체크포인트 19개(13,105,847,614바이트)의 크기와 해시를 원격 메타데이터와 대조했다. MoGe는 Ruicheng/moge-vitl의 ad326bfb61facd6c52b5a825bc1e34d7c97d9672를 사용했다.
+
+- 생성 로그는 `.v0/logs/init-20261228T024440Z.log`에 있다.
+- 산출물은 `.v0/MonoPhysics/init_ply/bell/cam02/`에 보존했다.
+- `gaussians_cam.ply`의 SHA-256은 `f36ef63e8b24f3b90739920321275c430bb80678fff2fcab5348c00dd066f723`이다.
+
+사용자 요청으로 실험 전에 멈췄다. 재개 시 compare.png를 검토한다. 추가 진단용 `python v0/alignment.py`는 SAM 환경에서 원본과 정렬 후 PLY를 다시 렌더링해 마스크 IoU를 계산한다. 이 스크립트는 아직 실행하지 않았다.
