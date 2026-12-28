@@ -1,0 +1,223 @@
+{
+  "id": "V0-03",
+  "status": "REVIEW",
+  "execution": "PASS",
+  "exit_code": 0,
+  "start": "2026-12-28T04:09:45+00:00",
+  "end": "2026-12-28T04:11:17+00:00",
+  "seconds": 92,
+  "init_to_loop_approx_s": 12,
+  "loop_s": 21,
+  "iteration1_tqdm_s": 20.15,
+  "iteration2_exact_s": "UNVERIFIED",
+  "appearance_post_s": 25,
+  "resources": {
+    "baseline_MiB": 537,
+    "sampled_device_peak_MiB": 24223,
+    "post_MiB": 537,
+    "interval_ms": 200,
+    "samples": 458,
+    "util_samples": 91,
+    "util_mean_pct": 32.16483516483517,
+    "util_peak_pct": 96.0,
+    "RAM_available_start_KiB": 251153404.0,
+    "RAM_available_min_KiB": 247670388.0,
+    "torch_allocated": "UNVERIFIED",
+    "process_RSS": "UNVERIFIED"
+  },
+  "stage_pass": [
+    "dataset",
+    "SEA-RAFT 15 flows",
+    "Gaussian uid 2",
+    "MPM particles",
+    "volume",
+    "MPM forward",
+    "render",
+    "loss",
+    "backward",
+    "state and scale optimizer",
+    "export",
+    "evaluation"
+  ],
+  "initial": {
+    "E_Pa": 100000.0,
+    "nu": 0.35,
+    "velocity": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1,
+    "particles": 90952
+  },
+  "gt_evaluation_only": {
+    "E_Pa": 17852.362534074826,
+    "nu": 0.48587705941396614
+  },
+  "final_particles": 90952,
+  "final_scale": "UNVERIFIED",
+  "physics_iterations": 2,
+  "training_rollouts_inferred": [
+    4,
+    4
+  ],
+  "substeps_per_transition": 50,
+  "training_forward_substeps_per_iteration": 150,
+  "post_frames": 16,
+  "evaluation_frames": 24,
+  "weighted_log_rounded": [
+    {
+      "Flow": -0.276,
+      "Dist": 49.402,
+      "Sil": 3080.976,
+      "Img": 0.019,
+      "v": 0.0,
+      "cos v": 0.0,
+      "log E": 0.748,
+      "nu": 0.136,
+      "scale": 1.0,
+      "IoU": 0.734,
+      "CoM": 11.917
+    },
+    {
+      "Flow": -0.347,
+      "Dist": 19.292,
+      "Sil": 1847.44,
+      "Img": 0.017,
+      "v": 0.02,
+      "cos v": 0.0,
+      "log E": 0.748,
+      "nu": 0.136,
+      "scale": 0.98,
+      "IoU": 0.762,
+      "CoM": 10.347
+    }
+  ],
+  "log_note": "Img = alpha only; v, cos v, log E and nu are errors; scale before optimizer step",
+  "predictions": {
+    "config_id": 0,
+    "mpm_iter_cnt": 50,
+    "rho": 1000,
+    "voxel_size": 0.015398506940573526,
+    "bc": {
+      "ground": [
+        [
+          0,
+          0,
+          -0.7
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        2
+      ]
+    },
+    "fps": 20,
+    "density_grid_size": 0.12,
+    "vel": [
+      -0.00473884679377079,
+      -0.03670739009976387,
+      -0.03829200193285942
+    ],
+    "gravity": [
+      0.0,
+      0.0,
+      -9.800000190734863
+    ],
+    "mat_params": {
+      "material": 14,
+      "E": 100000.0,
+      "nu": 0.3499999940395355,
+      "K": 111111.109375,
+      "G": 37037.03515625
+    },
+    "losses": [
+      3130.122010944799,
+      1866.401778474489
+    ]
+  },
+  "material_optimizer_step": "UNVERIFIED",
+  "collision_frame": "UNVERIFIED",
+  "material_gradient": "UNVERIFIED",
+  "checked_MPM_gradients_finite": true,
+  "all_gradients_finite": "UNVERIFIED",
+  "observed_cuda_errors": 0,
+  "oom": false,
+  "cfl_warnings": 0,
+  "nonfinite_outputs": false,
+  "outputs": {
+    "performance.json": {
+      "path": ".v0/MonoPhysics/output/smoke-bell/run/performance.json",
+      "bytes": 52756
+    },
+    "args.json": {
+      "path": ".v0/MonoPhysics/output/smoke-bell/run/args.json",
+      "bytes": 7298
+    },
+    "gs.ply": {
+      "path": ".v0/MonoPhysics/output/smoke-bell/run/gs.ply",
+      "bytes": 5457489,
+      "vertices": 90952,
+      "finite": true
+    },
+    "predictions.json": {
+      "path": ".v0/MonoPhysics/output/smoke-bell/run/predictions.json",
+      "bytes": 811
+    },
+    ".v0/MonoPhysics/output/smoke-bell/run/images/frames": {
+      "count": 768,
+      "bytes": 21937298,
+      "validation": "decoded 448x448"
+    },
+    ".v0/MonoPhysics/output/smoke-bell/run/images/gif": {
+      "count": 36,
+      "bytes": 11472844,
+      "validation": "ffprobe stream"
+    },
+    ".v0/MonoPhysics/output/smoke-bell/run/images/mp4": {
+      "count": 36,
+      "bytes": 597068,
+      "validation": "ffprobe stream"
+    },
+    ".v0/MonoPhysics/output/smoke-bell/smoke-bell_img_gt/frames": {
+      "count": 768,
+      "bytes": 13956406,
+      "validation": "decoded 448x448"
+    },
+    ".v0/MonoPhysics/output/smoke-bell/smoke-bell_img_gt/gif": {
+      "count": 36,
+      "bytes": 6746162,
+      "validation": "ffprobe stream"
+    },
+    ".v0/MonoPhysics/output/smoke-bell/smoke-bell_img_gt/mp4": {
+      "count": 36,
+      "bytes": 472292,
+      "validation": "ffprobe stream"
+    },
+    "official_log": {
+      "path": ".v0/logs/smoke-20261228T040945Z.log",
+      "bytes": 30914
+    }
+  },
+  "evaluation_summary": {
+    "train_psnr": 15.234363555908203,
+    "train_ssim": 0.9074518084526062,
+    "train_lpips": 0.2182863388374886,
+    "test_psnr": 16.013465881347656,
+    "test_ssim": 0.9181035757064819,
+    "test_lpips": 0.18566662771627307,
+    "test_psnr_mono": 19.205257415771484,
+    "test_ssim_mono": 0.9414039254188538,
+    "test_lpips_mono": 0.14884782023727894,
+    "train_iou": 0.05985778760173964,
+    "test_iou": 0.0710822038856899,
+    "test_iou_mono": 0.20954879745841026,
+    "train_cd": 0.0,
+    "test_cd": 0.0,
+    "train_emd": 0.0,
+    "test_emd": 0.0
+  },
+  "evaluation_entries": 368
+}

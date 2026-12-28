@@ -120,3 +120,9 @@ SAM 환경의 pip check에는 torchaudio와 xformers 버전 차이, ipykernel/ju
 [정렬 검증 보고서](experiments/V0-02_alignment/REPORT.md) · [측정값](experiments/V0-02_alignment/RESULTS.json) · [로그](experiments/V0-02_alignment/verification.log)
 
 Bell 카메라 2 프레임 0 기준 내부 판정 PASS. 기존 PLY의 Mask IoU는 Raw 0.63644, Aligned 1.00000이었다. 20도 합성 시점에서 경계 결함이 관찰됐다. V0-01의 compare.png 크기 기록을 126,588바이트로 정정한다. 비어 있는 ss_encoder.safetensors는 해당 파이프라인에서 사용하지 않는다. 재현은 SAM 환경에서 python v0/geometry_check.py로 수행한다. PLY 및 공식 소스는 변경하지 않았다.
+
+## V0-03 · 2026-12-28
+
+[2회 smoke 보고서](experiments/V0-03_smoke/REPORT.md) · [결과](experiments/V0-03_smoke/RESULTS.json) · [실행 설정](experiments/V0-03_smoke/RUN_CONFIG.json)
+
+`bash v0/run.sh smoke`가 92초 만에 정상 종료했다. **REVIEW**. 속도와 scale 갱신은 확인했으나 물성 전용 Adam 호출 여부는 기본 로그로 확인할 수 없었다. 장치 전체 표본 최대 24,223 MiB는 이번 실행에 한정된다. 기존 출력은 .v0/MonoPhysics/output/smoke-bell/에 보존했다. 추가 계측과 후속 실험은 실행하지 않았다.

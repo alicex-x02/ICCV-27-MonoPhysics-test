@@ -1,0 +1,309 @@
+{
+  "wrapper": "bash v0/run.sh smoke",
+  "cwd": ".v0/MonoPhysics",
+  "command": "python inv_problem.py -c ../smoke-vid2sim.json -s data/Vid2Sim/bell -m output/smoke-bell --init_ply init_ply/bell/cam02/gaussians_cam.ply --cam_idx 2",
+  "override": {
+    "physics.n_iters": [
+      250,
+      2
+    ]
+  },
+  "upstream": "ea780e066c3696edce511b572f6aa8ad38ba993a",
+  "input_sha256": "f36ef63e8b24f3b90739920321275c430bb80678fff2fcab5348c00dd066f723",
+  "config": {
+    "gs": {
+      "eval": true,
+      "quiet": false
+    },
+    "physics": {
+      "id": 0,
+      "material": 14,
+      "rho": 1000,
+      "init_E": 5.0,
+      "init_nu": 0.35,
+      "mpm_iter_cnt": 50,
+      "n_frames": 16,
+      "fps": 20,
+      "gravity": [
+        0.0,
+        0.0,
+        -9.8
+      ],
+      "bc": {
+        "ground": [
+          [
+            0,
+            0,
+            -0.7
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          2
+        ]
+      },
+      "density_grid_size": 0.12,
+      "density_min_th": 0.67,
+      "opacity_threshold": 0.005,
+      "random_sample": true,
+      "w_img": 0.0,
+      "w_alp": 1.0,
+      "params": {
+        "Youngs modulus": {
+          "init_lr": 0.1
+        },
+        "Poisson ratio": {
+          "init_lr": 0.01
+        }
+      },
+      "n_iters": 2,
+      "n_init_frames": 4,
+      "full_rollout_at": 150,
+      "vel_lr": 0.02,
+      "init_vel": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "runtime_args": {
+    "gs_args": {
+      "position_lr_init": 0.0002,
+      "feature_lr": 0.01,
+      "opacity_lr": 0.01,
+      "scaling_lr": 0.0002,
+      "rotation_lr": 0.0002,
+      "scale_lr": 0.02,
+      "lambda_dssim": 0.2,
+      "adam_beta_1": 0.8,
+      "adam_beta_2": 0.98,
+      "w_img": 0.0,
+      "w_alp": 1.0,
+      "w_flow": 1.0,
+      "w_silhouette": 1.0,
+      "sinkhorn_blur": 1.0,
+      "flow_code": "Ff",
+      "w_distribution": 1.0,
+      "distribution_k": 3,
+      "distribution_alpha_lower": 0.3,
+      "distribution_alpha_upper": 0.8,
+      "mpm_iter_cnt": 50,
+      "n_iters": 250,
+      "n_init_frames": 4,
+      "full_rollout_at": 150,
+      "center_inside_threshold": 0.95,
+      "n_init_particles": 100000,
+      "n_per_round_appearance_steps": 100,
+      "n_post_appearance_steps": 5000,
+      "mcmc_refine_every": 10,
+      "mcmc_min_opacity": 0.005,
+      "n_max_particles": -1,
+      "pos_grad_clamp": 1.0,
+      "debugsave_every": 0,
+      "youngs_modulus_lr": 0.1,
+      "poisson_ratio_lr": 0.1,
+      "bulk_modulus_lr": 0.1,
+      "shear_modulus_lr": 0.1,
+      "yield_stress_lr": 0.1,
+      "plastic_viscosity_lr": 0.05,
+      "friction_angle_lr": 1.0,
+      "vel_lr": 0.02,
+      "detach_induced_volumes": 0,
+      "postfix": "",
+      "cam_idx": 2,
+      "verbose": 0,
+      "freeze_geometry": 0,
+      "sh_degree": 0,
+      "source_path": "data/Vid2Sim/bell",
+      "model_path": "output/smoke-bell",
+      "config_path": "../smoke-vid2sim.json",
+      "images": "images",
+      "resolution": -1,
+      "white_background": 1,
+      "init_ply": "init_ply/bell/cam02/gaussians_cam.ply",
+      "flow_model_path": "MemorySlices/Tartan-C-T-TSKH-kitti432x960-M",
+      "flow_config_path": "/workspace/ICCV 27 MonoPhysics Test/.v0/MonoPhysics/SEA-RAFT/config/eval/spring-M.json",
+      "data_device": "cuda",
+      "num_frame": -1,
+      "eval": 1,
+      "res_scale": 1,
+      "convert_SHs_python": 0,
+      "compute_cov3D_python": 0,
+      "quiet": 0
+    },
+    "phys_args": {
+      "position_lr_init": 0.0002,
+      "feature_lr": 0.01,
+      "opacity_lr": 0.01,
+      "scaling_lr": 0.0002,
+      "rotation_lr": 0.0002,
+      "scale_lr": 0.02,
+      "lambda_dssim": 0.2,
+      "adam_beta_1": 0.8,
+      "adam_beta_2": 0.98,
+      "w_img": 0.0,
+      "w_alp": 1.0,
+      "w_flow": 1.0,
+      "w_silhouette": 1.0,
+      "sinkhorn_blur": 1.0,
+      "flow_code": "Ff",
+      "w_distribution": 1.0,
+      "distribution_k": 3,
+      "distribution_alpha_lower": 0.3,
+      "distribution_alpha_upper": 0.8,
+      "mpm_iter_cnt": 50,
+      "n_iters": 2,
+      "n_init_frames": 4,
+      "full_rollout_at": 150,
+      "center_inside_threshold": 0.95,
+      "n_init_particles": 100000,
+      "n_per_round_appearance_steps": 100,
+      "n_post_appearance_steps": 5000,
+      "mcmc_refine_every": 10,
+      "mcmc_min_opacity": 0.005,
+      "n_max_particles": -1,
+      "pos_grad_clamp": 1.0,
+      "debugsave_every": 0,
+      "youngs_modulus_lr": 0.1,
+      "poisson_ratio_lr": 0.1,
+      "bulk_modulus_lr": 0.1,
+      "shear_modulus_lr": 0.1,
+      "yield_stress_lr": 0.1,
+      "plastic_viscosity_lr": 0.05,
+      "friction_angle_lr": 1.0,
+      "vel_lr": 0.02,
+      "detach_induced_volumes": 0,
+      "postfix": "",
+      "cam_idx": 2,
+      "verbose": 0,
+      "freeze_geometry": 0,
+      "sh_degree": 0,
+      "source_path": "data/Vid2Sim/bell",
+      "model_path": "output/smoke-bell",
+      "config_path": "../smoke-vid2sim.json",
+      "images": "images",
+      "resolution": -1,
+      "white_background": 1,
+      "init_ply": "init_ply/bell/cam02/gaussians_cam.ply",
+      "flow_model_path": "MemorySlices/Tartan-C-T-TSKH-kitti432x960-M",
+      "flow_config_path": "/workspace/ICCV 27 MonoPhysics Test/.v0/MonoPhysics/SEA-RAFT/config/eval/spring-M.json",
+      "data_device": "cuda",
+      "num_frame": -1,
+      "eval": 1,
+      "res_scale": 1,
+      "convert_SHs_python": 0,
+      "compute_cov3D_python": 0,
+      "quiet": 0,
+      "id": 0,
+      "material": 14,
+      "rho": 1000,
+      "init_E": 5.0,
+      "init_nu": 0.35,
+      "n_frames": 16,
+      "fps": 20,
+      "gravity": [
+        0.0,
+        0.0,
+        -9.8
+      ],
+      "bc": {
+        "ground": [
+          [
+            0,
+            0,
+            -0.7
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          2
+        ]
+      },
+      "density_grid_size": 0.12,
+      "density_min_th": 0.67,
+      "opacity_threshold": 0.005,
+      "random_sample": 1,
+      "params": {
+        "Youngs modulus": {
+          "init_lr": 0.1
+        },
+        "Poisson ratio": {
+          "init_lr": 0.01
+        }
+      },
+      "init_vel": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "model_args": {
+      "sh_degree": 0,
+      "source_path": "/workspace/ICCV 27 MonoPhysics Test/.v0/MonoPhysics/data/Vid2Sim/bell",
+      "model_path": "/workspace/ICCV 27 MonoPhysics Test/.v0/MonoPhysics/output/smoke-bell",
+      "config_path": "../smoke-vid2sim.json",
+      "images": "images",
+      "resolution": -1,
+      "white_background": 1,
+      "init_ply": "/workspace/ICCV 27 MonoPhysics Test/.v0/MonoPhysics/init_ply/bell/cam02/gaussians_cam.ply",
+      "flow_model_path": "MemorySlices/Tartan-C-T-TSKH-kitti432x960-M",
+      "flow_config_path": "/workspace/ICCV 27 MonoPhysics Test/.v0/MonoPhysics/SEA-RAFT/config/eval/spring-M.json",
+      "data_device": "cuda",
+      "num_frame": -1,
+      "eval": 1,
+      "res_scale": 1,
+      "cam_idx": 2
+    },
+    "pipe_args": {
+      "convert_SHs_python": 0,
+      "compute_cov3D_python": 0
+    },
+    "opt_args": {
+      "position_lr_init": 0.0002,
+      "feature_lr": 0.01,
+      "opacity_lr": 0.01,
+      "scaling_lr": 0.0002,
+      "rotation_lr": 0.0002,
+      "scale_lr": 0.02,
+      "lambda_dssim": 0.2,
+      "adam_beta_1": 0.8,
+      "adam_beta_2": 0.98,
+      "w_img": 0.0,
+      "w_alp": 1.0,
+      "w_flow": 1.0,
+      "w_silhouette": 1.0,
+      "sinkhorn_blur": 1.0,
+      "flow_code": "Ff",
+      "w_distribution": 1.0,
+      "distribution_k": 3,
+      "distribution_alpha_lower": 0.3,
+      "distribution_alpha_upper": 0.8,
+      "mpm_iter_cnt": 50,
+      "n_iters": 250,
+      "n_init_frames": 4,
+      "full_rollout_at": 150,
+      "center_inside_threshold": 0.95,
+      "n_init_particles": 100000,
+      "n_per_round_appearance_steps": 100,
+      "n_post_appearance_steps": 5000,
+      "mcmc_refine_every": 10,
+      "mcmc_min_opacity": 0.005,
+      "n_max_particles": -1,
+      "pos_grad_clamp": 1.0,
+      "debugsave_every": 0,
+      "youngs_modulus_lr": 0.1,
+      "poisson_ratio_lr": 0.1,
+      "bulk_modulus_lr": 0.1,
+      "shear_modulus_lr": 0.1,
+      "yield_stress_lr": 0.1,
+      "plastic_viscosity_lr": 0.05,
+      "friction_angle_lr": 1.0,
+      "vel_lr": 0.02
+    }
+  }
+}
