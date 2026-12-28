@@ -1,0 +1,124 @@
+V0-01 | UTC | selected output, progress bars and private paths omitted
+2026-12-28T03:52:26+00:00
+origin	https://github.com/alicex-x02/ICCV-27-MonoPhysics-test.git (fetch)
+origin	https://github.com/alicex-x02/ICCV-27-MonoPhysics-test.git (push)
+upstream	https://github.com/daniel03c1/MonoPhysics.git (fetch)
+upstream	https://github.com/daniel03c1/MonoPhysics.git (push)
+Mon Dec 28 03:52:26 2026
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.196.07             Driver Version: 580.196.07     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5090        Off |   00000000:01:00.0 Off |                  N/A |
+|  0%   28C    P8              7W /  575W |     537MiB /  32607MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+pid, process_name, used_gpu_memory [MiB]
+MemTotal:       261477096 kB
+MemFree:        156306156 kB
+MemAvailable:   251572240 kB
+Filesystem         1B-blocks         Used     Available Use% Mounted on
+/dev/nvme0n1p2 3935709487104 143310893056 3592398974976   4% /workspace
+PRETTY_NAME="Ubuntu 24.04.1 LTS"
+/bin/bash: line 2: docker: command not found
+/bin/bash: line 2: conda: command not found
+dockerenv
+2.10.0
+  Name           Active  Path
+─────────────────────────────────────────────────────────────────
+  base           *       <ENV_ROOT>
+  mono                   <ENV_ROOT>/envs/mono
+  sam3d-objects          <ENV_ROOT>/envs/sam3d-objects
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB]
+2026/12/28 03:53:45.687, 32607 MiB, 537 MiB, 31573 MiB
+
+$ HF_HUB_OFFLINE=1 bash v0/verify.sh
+huggingface_hub.errors.OfflineModeIsEnabled: Cannot reach https://huggingface.co/MemorySlices/Tartan-C-T-TSKH-kitti432x960-M/resolve/main/config.json: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.
+huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the file on the Hub and we cannot find the requested files in the local cache. Please check your connection and try again or make sure your Internet connection is on.
+exit=1
+
+$ bash v0/verify.sh
+nvcc: NVIDIA (R) Cuda compiler driver
+Cuda compilation tools, release 12.8, V12.8.61
+Build cuda_12.8.r12.8/compiler.35404655_0
+No broken requirements found.
+[Taichi] version 1.4.0, llvm 15.0.4, commit fbe92fd8, linux, python 3.10.22
+[Taichi] Starting on arch=cuda
+CUDA forward and backward OK 1152.0 6.0
+2.7.1+cu128 0.22.1+cu128 NVIDIA GeForce RTX 5090 (12, 0)
+knn CUDA OK
+gradient tensor([[5665.0596, 5665.0596, -520.8909]], device='cuda:0')
+diff CUDA OK
+p3d CUDA OK
+gsplat CUDA OK
+bell 2 12590 [[540.7838379715733, 0.0, 224.0], [0.0, 540.7838379715733, 224.0], [0.0, 0.0, 1.0]]
+<ENV_ROOT>/envs/mono/lib/python3.10/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+<ENV_ROOT>/envs/mono/lib/python3.10/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+views 384
+<ENV_ROOT>/envs/mono/lib/python3.10/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
+[SEA-RAFT] loading weights from Hugging Face: MemorySlices/Tartan-C-T-TSKH-kitti432x960-M
+[SEA-RAFT] ready on cuda
+flow torch.Size([2, 448, 448])
+exit=0
+
+$ SAM checkout: PYTHONPATH=. python ../../../v0/sam_test.py
+<ENV_ROOT>/envs/sam3d-objects/lib/python3.11/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+2026-12-28 03:52:45.028 | INFO     | sam3d_objects.pipeline.inference_pipeline:set_attention_backend:17 - GPU name is NVIDIA GeForce RTX 5090
+2026-12-28 03:52:48.438 | WARNING  | sam3d_objects.data.dataset.tdfy.preprocessor:__post_init__:51 - No rgb pointmap normalizer provided, using scale + shift
+   CUDA Toolkit 13.4, Driver 13.0
+     "cuda:0"   : "NVIDIA GeForce RTX 5090" (31 GiB, sm_120, mempool enabled)
+SAM Inference import OK 1.5.3 2.7.1+cu128
+SAM sparse convolution CUDA OK
+exit=0
+
+$ SAM checkout: python ../../../v0/gpu.py gsplat
+<ENV_ROOT>/envs/sam3d-objects/lib/python3.11/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+2.7.1+cu128 0.22.1+cu128 NVIDIA GeForce RTX 5090 (12, 0)
+gsplat CUDA OK
+exit=0
+
+$ SAM python -m pip check
+sam3d-objects 0.0.1 has requirement torchaudio==2.5.1+cu121, but you have torchaudio 2.7.1+cu128.
+sam3d-objects 0.0.1 has requirement xformers==0.0.28.post3, but you have xformers 0.0.31.
+ipykernel 7.4.0 has requirement jupyter-client>=8.9.0, but you have jupyter-client 7.4.9.
+hf-gradio 0.4.1 has requirement gradio-client<3.0,>=2.0, but you have gradio-client 1.13.3.
+decord 0.6.0 is not supported on this platform
+bitsandbytes 0.43.0 is not supported on this platform
+bpy 4.3.0 is not supported on this platform
+exit=1
+
+$ MonoPhysics: python ../../v0/check_data.py
+train 12 [24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24]
+focal_px 540.7838379715733
+nvs 6 [16, 16, 16, 16, 16, 16]
+cam02 mask pixels [12590, 12683, 12869, 13137, 13521, 12696, 11661, 11595, 10110, 7980, 8080, 8638, 9352, 9927, 10323, 10855, 11381, 11679, 11798, 11788, 11697, 11517, 11295, 11085]
+yms: 17852.362534074826
+prs: 0.48587705941396614
+
+exit=0
+
+$ git status --short (research before report)
+(clean)
+MonoPhysics rev-parse HEAD ea780e066c3696edce511b572f6aa8ad38ba993a
+diff HEAD --stat: (empty)
+SEA-RAFT rev-parse HEAD 9137517ba24e628442aec097d3afe71d03503b75
+diff HEAD --stat: (empty)
+sam-3d-objects rev-parse HEAD f91db411c50efee93d8db7aeb323885650f6f722
+diff HEAD --stat: (empty)
+ZIP CRC {'files': 1077, 'missing_or_bad': []}
+SAM metadata hashes matched: 19/19
+SEA-RAFT SHA256 9a2d2a9b9e788736c0f177a17edb8cfaa3a18542242dcaeaab3f41f957e4de5a
+{'gaussians_cam.ply': {'bytes': 16966688, 'vertices': 249504, 'sha256': 'f36ef63e8b24f3b90739920321275c430bb80678fff2fcab5348c00dd066f723', 'nan': 0, 'inf': 0}, 'gaussians_cam_raw.ply': {'bytes': 16966688, 'vertices': 249504, 'sha256': 'ee1367ebd9171da2b93dbcaa810166ec98d7dfa84c2e000386fe229d19fa0f2f', 'nan': 0, 'inf': 0}}

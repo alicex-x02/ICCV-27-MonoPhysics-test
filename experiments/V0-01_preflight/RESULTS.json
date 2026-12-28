@@ -1,0 +1,276 @@
+{
+  "dataset": {
+    "crc": {
+      "files": 1077,
+      "missing_or_bad": []
+    },
+    "fps_config": 20,
+    "gt": {
+      "yms": 17852.362534074826,
+      "prs": 0.48587705941396614
+    },
+    "images": {
+      "('r', 'RGBA', (448, 448))": 300,
+      "('a', 'RGBA', (448, 448))": 384,
+      "('m', 'RGB', (448, 448))": 384
+    },
+    "alpha_masks": 384,
+    "mask_pixels_range": [
+      5140,
+      13665
+    ],
+    "cameras": {
+      "transforms_train.json": 12,
+      "transforms_train_nvs.json": 6,
+      "transforms_test_nvs.json": 6,
+      "transforms_test.json": 12,
+      "transforms_val_nvs.json": 6,
+      "transforms_val.json": 12,
+      "transforms_simulation.json": 12,
+      "transforms_simulation_nvs.json": 6
+    },
+    "camera2_frames": 24,
+    "cam2": {
+      "file_path": "./data/m_2_0",
+      "time": 0.0,
+      "rotation": 0.0,
+      "transform_matrix": [
+        [
+          -1.0,
+          8.742276236262114e-08,
+          -8.742278367890322e-08,
+          2.2043642023044041e-16
+        ],
+        [
+          -8.742277657347586e-08,
+          4.3711398944878965e-08,
+          1.0,
+          1.7999999523162842
+        ],
+        [
+          8.74227694680485e-08,
+          1.0,
+          -4.371138828673793e-08,
+          -0.20000000298023224
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "focal_px": 540.7838379715733,
+    "views": 384
+  },
+  "ply": {
+    "gaussians_cam.ply": {
+      "bytes": 16966688,
+      "vertices": 249504,
+      "sha256": "f36ef63e8b24f3b90739920321275c430bb80678fff2fcab5348c00dd066f723",
+      "nan": 0,
+      "inf": 0
+    },
+    "gaussians_cam_raw.ply": {
+      "bytes": 16966688,
+      "vertices": 249504,
+      "sha256": "ee1367ebd9171da2b93dbcaa810166ec98d7dfa84c2e000386fe229d19fa0f2f",
+      "nan": 0,
+      "inf": 0
+    }
+  },
+  "compare_png_bytes": 0,
+  "sam_file_bytes": {
+    "slat_decoder_gs.ckpt": 171476155,
+    "slat_decoder_mesh.yaml": 300,
+    "ss_generator.ckpt": 6690136964,
+    "slat_decoder_mesh.ckpt": 363726862,
+    "ss_encoder.ckpt": 119085402,
+    "slat_generator.yaml": 1986,
+    "ss_generator.yaml": 5076,
+    "ss_decoder.ckpt": 147609242,
+    "slat_decoder_gs_4.yaml": 575,
+    "pipeline.yaml": 3548,
+    "slat_generator.ckpt": 4906537684,
+    "slat_decoder_gs.yaml": 576,
+    "ss_encoder.yaml": 231,
+    "slat_decoder_mesh.pt": 363728714,
+    "slat_encoder.ckpt": 173263986,
+    "slat_encoder.yaml": 268,
+    "slat_decoder_gs_4.ckpt": 170269801,
+    "ss_decoder.yaml": 244,
+    "ss_encoder.safetensors": 0
+  },
+  "sam_total": 13105847614,
+  "sea": {
+    "bytes": 78778760,
+    "sha256": "9a2d2a9b9e788736c0f177a17edb8cfaa3a18542242dcaeaab3f41f957e4de5a"
+  },
+  "repos": {
+    "MonoPhysics": {
+      "commit": "ea780e066c3696edce511b572f6aa8ad38ba993a",
+      "tracked_diff": "",
+      "status": [
+        "?? SEA-RAFT/",
+        "?? __pycache__/",
+        "?? arguments/__pycache__/",
+        "?? data/",
+        "?? gaussian_renderer/__pycache__/",
+        "?? init_ply/",
+        "?? lib/__pycache__/",
+        "?? sam-3d-objects/",
+        "?? scene/__pycache__/",
+        "?? simulator/__pycache__/"
+      ]
+    },
+    "SEA-RAFT": {
+      "commit": "9137517ba24e628442aec097d3afe71d03503b75",
+      "tracked_diff": "",
+      "status": []
+    },
+    "sam-3d-objects": {
+      "commit": "f91db411c50efee93d8db7aeb323885650f6f722",
+      "tracked_diff": "",
+      "status": []
+    }
+  },
+  "id": "V0-01",
+  "start_utc": "2026-12-28T03:52:26+00:00",
+  "overall": "PASS",
+  "scope": "Required functional checks and artifact integrity; auxiliary failures recorded separately",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "driver": "580.196.07",
+    "driver_cuda": "13.0",
+    "memory_MiB": {
+      "total": 32607,
+      "used": 537,
+      "free": 31573,
+      "time": "03:53:45 UTC"
+    },
+    "visible_gpu_processes_at_start": [],
+    "ram_KiB": {
+      "total": 261477096,
+      "available": 251572240
+    },
+    "disk_available_bytes": 3592398974976
+  },
+  "environment": {
+    "mono": {
+      "python": "3.10.22",
+      "nvcc": "Cuda compilation tools, release 12.8, V12.8.61",
+      "cuda": true,
+      "arch": [
+        "sm_75",
+        "sm_80",
+        "sm_86",
+        "sm_90",
+        "sm_100",
+        "sm_120",
+        "compute_120"
+      ],
+      "capability": [
+        12,
+        0
+      ],
+      "packages": {
+        "torch": "2.7.1+cu128",
+        "torchvision": "0.22.1+cu128",
+        "gsplat": "1.4.0",
+        "pytorch3d": "0.7.9",
+        "taichi": "1.4.0",
+        "kaolin": "absent",
+        "xformers": "absent",
+        "torchaudio": "absent"
+      }
+    },
+    "sam3d-objects": {
+      "python": "3.11.0",
+      "nvcc": "Cuda compilation tools, release 12.1, V12.1.105",
+      "cuda": true,
+      "arch": [
+        "sm_75",
+        "sm_80",
+        "sm_86",
+        "sm_90",
+        "sm_100",
+        "sm_120",
+        "compute_120"
+      ],
+      "capability": [
+        12,
+        0
+      ],
+      "packages": {
+        "torch": "2.7.1+cu128",
+        "torchvision": "0.22.1+cu128",
+        "gsplat": "1.5.3",
+        "pytorch3d": "0.7.8",
+        "taichi": "absent",
+        "kaolin": "0.18.0",
+        "xformers": "0.0.31",
+        "torchaudio": "2.7.1+cu128"
+      }
+    }
+  },
+  "system": {
+    "os": "Ubuntu 24.04.1 LTS",
+    "docker_marker": true,
+    "docker_cli": "not on PATH",
+    "conda_cli": "not on PATH",
+    "micromamba": "2.10.0"
+  },
+  "gpu_tests": {
+    "CUDA": "PASS",
+    "sm_120": "PASS",
+    "Taichi_forward_backward": "PASS",
+    "knn": "PASS",
+    "diff_pixel_coords": "PASS",
+    "PyTorch3D": "PASS",
+    "gsplat": "PASS",
+    "SEA-RAFT": "PASS",
+    "inv_problem": "PASS",
+    "SAM_import": "PASS",
+    "SAM_PyTorch3D": "PASS",
+    "SAM_spconv": "PASS",
+    "SAM_gsplat": "PASS"
+  },
+  "status": {
+    "data": "PASS",
+    "sam_cached_hashes": "PASS",
+    "sea_remote_hash": "PASS",
+    "ply": "PASS",
+    "compare_png": "PASS",
+    "official_commit_and_diff": "PASS",
+    "mono_pip_check": "PASS",
+    "sam_pip_check": "FAIL",
+    "offline_verify": "FAIL"
+  },
+  "exit_codes": {
+    "sam": 0,
+    "gs": 0,
+    "main": 1,
+    "pip": 1,
+    "normal": 0
+  },
+  "sam_pip_errors": [
+    "sam3d-objects 0.0.1 has requirement torchaudio==2.5.1+cu121, but you have torchaudio 2.7.1+cu128.",
+    "sam3d-objects 0.0.1 has requirement xformers==0.0.28.post3, but you have xformers 0.0.31.",
+    "ipykernel 7.4.0 has requirement jupyter-client>=8.9.0, but you have jupyter-client 7.4.9.",
+    "hf-gradio 0.4.1 has requirement gradio-client<3.0,>=2.0, but you have gradio-client 1.13.3.",
+    "decord 0.6.0 is not supported on this platform",
+    "bitsandbytes 0.43.0 is not supported on this platform",
+    "bpy 4.3.0 is not supported on this platform"
+  ],
+  "unverified": {
+    "host_docker_version": "UNVERIFIED",
+    "alignment": "UNVERIFIED",
+    "mask_iou": "UNVERIFIED",
+    "new_SAM_inference": "UNVERIFIED",
+    "optimization": "UNVERIFIED",
+    "prediction": "UNVERIFIED",
+    "independent_raw_ply_reference": "UNVERIFIED",
+    "capture_fps": "UNVERIFIED"
+  }
+}

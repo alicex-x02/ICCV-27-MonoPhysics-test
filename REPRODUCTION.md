@@ -108,3 +108,9 @@ SAM 환경의 pip check에는 torchaudio와 xformers 버전 차이, ipykernel/ju
 - `gaussians_cam.ply`의 SHA-256은 `f36ef63e8b24f3b90739920321275c430bb80678fff2fcab5348c00dd066f723`이다.
 
 사용자 요청으로 실험 전에 멈췄다. 재개 시 compare.png를 검토한다. 추가 진단용 `python v0/alignment.py`는 SAM 환경에서 원본과 정렬 후 PLY를 다시 렌더링해 마스크 IoU를 계산한다. 이 스크립트는 아직 실행하지 않았다.
+
+## V0-01 · 2026-12-28
+
+[사전 검증 보고서](experiments/V0-01_preflight/REPORT.md) · [측정값](experiments/V0-01_preflight/RESULTS.json) · [검증 로그](experiments/V0-01_preflight/verification.log)
+
+필수 기능 및 파일 무결성 **PASS (경고 있음)**. 기본 설정의 verify.sh와 SAM GPU 단위 검사를 통과했다. Bell 1,077개 파일 CRC, 모델 가중치, 두 PLY와 공식 커밋을 확인했다. SAM pip check 및 오프라인 SEA-RAFT 검사는 실패했다. 환경 변경, 정렬 평가 및 최적화 없이 종료했다.
