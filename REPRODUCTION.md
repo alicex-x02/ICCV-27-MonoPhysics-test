@@ -114,3 +114,9 @@ SAM 환경의 pip check에는 torchaudio와 xformers 버전 차이, ipykernel/ju
 [사전 검증 보고서](experiments/V0-01_preflight/REPORT.md) · [측정값](experiments/V0-01_preflight/RESULTS.json) · [검증 로그](experiments/V0-01_preflight/verification.log)
 
 필수 기능 및 파일 무결성 **PASS (경고 있음)**. 기본 설정의 verify.sh와 SAM GPU 단위 검사를 통과했다. Bell 1,077개 파일 CRC, 모델 가중치, 두 PLY와 공식 커밋을 확인했다. SAM pip check 및 오프라인 SEA-RAFT 검사는 실패했다. 환경 변경, 정렬 평가 및 최적화 없이 종료했다.
+
+## V0-02 · 2026-12-28
+
+[정렬 검증 보고서](experiments/V0-02_alignment/REPORT.md) · [측정값](experiments/V0-02_alignment/RESULTS.json) · [로그](experiments/V0-02_alignment/verification.log)
+
+Bell 카메라 2 프레임 0 기준 내부 판정 PASS. 기존 PLY의 Mask IoU는 Raw 0.63644, Aligned 1.00000이었다. 20도 합성 시점에서 경계 결함이 관찰됐다. V0-01의 compare.png 크기 기록을 126,588바이트로 정정한다. 비어 있는 ss_encoder.safetensors는 해당 파이프라인에서 사용하지 않는다. 재현은 SAM 환경에서 python v0/geometry_check.py로 수행한다. PLY 및 공식 소스는 변경하지 않았다.
