@@ -1,0 +1,21 @@
+Cuda compilation tools, release 12.8, V12.8.61
+No broken requirements found.
+[Taichi] version 1.4.0, llvm 15.0.4, commit fbe92fd8, linux, python 3.10.22
+[Taichi] Starting on arch=cuda
+CUDA forward and backward OK 1152.0 6.0
+2.7.1+cu128 0.22.1+cu128 NVIDIA GeForce RTX 5090 (12, 0)
+knn CUDA OK
+2.7.1+cu128 0.22.1+cu128 NVIDIA GeForce RTX 5090 (12, 0)
+gradient tensor([[5665.0596, 5665.0596, -520.8909]], device='cuda:0')
+diff CUDA OK
+2.7.1+cu128 0.22.1+cu128 NVIDIA GeForce RTX 5090 (12, 0)
+p3d CUDA OK
+2.7.1+cu128 0.22.1+cu128 NVIDIA GeForce RTX 5090 (12, 0)
+gsplat CUDA OK
+bell 2 12590
+[Taichi] version 1.4.0, llvm 15.0.4, commit fbe92fd8, linux, python 3.10.22
+views 384
+flow torch.Size([2, 448, 448])
+SAM Inference import OK 1.5.3 2.7.1+cu128
+SAM sparse convolution CUDA OK
+gsplat CUDA OK

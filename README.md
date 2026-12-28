@@ -1,5 +1,20 @@
 # ICCV 2027 MonoPhysics Test
 
+## MonoPhysics V0 · 공식 baseline 재현
+
+상태는 **초기 PLY 생성 전**이다. Vid2Sim bell 카메라 2 입력을 준비했고, MonoPhysics의 GPU 구성요소와 데이터 로딩을 검증했다.
+SAM 3D Objects 가중치는 Meta 승인 대기 중이다. 전체 smoke, 최적화, 예측과 평가는 아직 실행하지 않았다.
+
+연구 저장소 루트에서 기존 환경은 다음과 같이 확인한다.
+
+```bash
+source v0/env.sh mono
+bash v0/verify.sh
+```
+
+[재현 절차와 호환성 기록](REPRODUCTION.md) · [GPU 단위 테스트 발췌](v0/verification.txt)
+아래 Phase 1은 기존 VideoCoS 실험이다. V0에는 위 재현 절차를 사용한다.
+
 연구용 Docker 환경과 실험 코드를 관리합니다.
 
 ## 개발 환경
