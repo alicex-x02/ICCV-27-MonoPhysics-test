@@ -1,0 +1,23 @@
+os: Ubuntu 24.04.1
+base_image: nvidia/cuda:12.8.0-base-ubuntu24.04
+python: "3.12.3"
+venv: /workspace/.venv
+torch: "2.8.0+cu128"
+torchvision: "0.23.0+cu128"
+driver: "580.196.07"
+cuda_runtime_system: "12.8.57"
+gpu: NVIDIA GeForce RTX 5090
+compute_capability: "12.0"
+blender:
+  version: "4.5.14"
+  path: /workspace/tools/blender/blender-4.5.14-linux-x64/blender
+  sha256: 9ba871ff2ecd36526b77432745980b7e6664ecd0c7ca11c48849073dcfe06da3
+videocos:
+  repo: https://github.com/Yui010206/VideoCoS-code
+  commit: 91e105d6c9637030207d31c249937960ebd35507
+  scene: demo/examples/T5/scn02900/scene.blend
+  image: videocos-blender-runtime:1
+  engine: CYCLES
+  device: CPU
+  samples: 32
+  threads: 16

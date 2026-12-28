@@ -1,0 +1,10 @@
+{
+  "target": "Brown tennis ball",
+  "radius": 0.059,
+  "launch_y": -0.13,
+  "release_frame": 45,
+  "hz": 960,
+  "edited_restitution": 0.05,
+  "pillow_restitution": 0.8,
+  "colliders": ["Left pillow", "Right pillow", "Tabletop", "Backdrop", "Left grabber"]
+}
